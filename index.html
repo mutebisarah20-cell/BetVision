@@ -1,0 +1,816 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PromoElite — Discover & Book Talents</title>
+
+  <!-- SEO -->
+  <meta name="description" content="PromoElite helps users discover and book Musicians, DJs, VJs and Comedians. Talents create profiles, upload content and grow their fanbase legally." />
+  <meta name="keywords" content="PromoElite, talents, musicians, DJs, VJs, comedians, booking, Uganda, promoter" />
+  <meta name="theme-color" content="#6c5ce7" />
+
+  <style>
+    :root{
+      --bg:#0b0d14;
+      --card:#121626;
+      --card2:#0f1320;
+      --text:#eaf0ff;
+      --muted:#aab4d4;
+      --brand:#6c5ce7;
+      --brand2:#00d2ff;
+      --line:rgba(255,255,255,.08);
+      --shadow: 0 18px 55px rgba(0,0,0,.50);
+      --radius: 18px;
+    }
+
+    *{ box-sizing:border-box; }
+    html{ scroll-behavior:smooth; }
+
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial;
+      background:
+        radial-gradient(1200px 600px at 20% 10%, rgba(108,92,231,.35), transparent 60%),
+        radial-gradient(1000px 600px at 90% 10%, rgba(0,210,255,.20), transparent 55%),
+        var(--bg);
+      color:var(--text);
+      overflow-x:hidden;
+    }
+
+    a{ color:inherit; text-decoration:none; }
+    img{ max-width:100%; display:block; }
+
+    .container{
+      width:min(1180px, 92%);
+      margin:0 auto;
+    }
+
+    /* NAVBAR */
+    .nav{
+      position:sticky;
+      top:0;
+      z-index:999;
+      background: rgba(11,13,20,.72);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav-inner{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      padding:14px 0;
+      gap:16px;
+    }
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:12px;
+      font-weight:800;
+      letter-spacing:.2px;
+      font-size:18px;
+    }
+    .logo{
+      width:38px; height:38px;
+      border-radius:14px;
+      background: linear-gradient(135deg, var(--brand), var(--brand2));
+      box-shadow: 0 10px 25px rgba(108,92,231,.35);
+      display:grid;
+      place-items:center;
+      font-weight:900;
+      color:#06101a;
+    }
+
+    .nav-links{
+      display:flex;
+      gap:16px;
+      align-items:center;
+      flex-wrap:wrap;
+    }
+    .nav-links a{
+      font-size:14px;
+      color:var(--muted);
+      padding:8px 10px;
+      border-radius:12px;
+      transition:.2s;
+    }
+    .nav-links a:hover{
+      color:var(--text);
+      background: rgba(255,255,255,.06);
+    }
+
+    .nav-actions{
+      display:flex;
+      gap:10px;
+      align-items:center;
+    }
+
+    .btn{
+      border:none;
+      cursor:pointer;
+      border-radius:14px;
+      padding:11px 14px;
+      font-weight:800;
+      font-size:14px;
+      transition:.2s;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:8px;
+      white-space:nowrap;
+    }
+    .btn-ghost{
+      background: rgba(255,255,255,.06);
+      color:var(--text);
+      border: 1px solid rgba(255,255,255,.10);
+    }
+    .btn-ghost:hover{ transform: translateY(-1px); }
+
+    .btn-primary{
+      background: linear-gradient(135deg, var(--brand), var(--brand2));
+      color:#06101a;
+      box-shadow: 0 18px 40px rgba(108,92,231,.25);
+    }
+    .btn-primary:hover{ transform: translateY(-1px); }
+
+    /* HERO */
+    .hero{
+      padding:44px 0 20px;
+    }
+    .hero-grid{
+      display:grid;
+      grid-template-columns: 1.15fr .85fr;
+      gap:26px;
+      align-items:stretch;
+    }
+    .hero h1{
+      font-size: clamp(30px, 4vw, 50px);
+      line-height:1.05;
+      margin:0 0 12px;
+      letter-spacing:-.8px;
+    }
+    .hero p{
+      margin:0 0 18px;
+      color:var(--muted);
+      font-size:16px;
+      line-height:1.7;
+      max-width: 65ch;
+    }
+
+    .hero-card{
+      background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.02));
+      border: 1px solid rgba(255,255,255,.10);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding:18px;
+    }
+
+    /* SEARCH */
+    .search-wrap{
+      margin-top:16px;
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+    }
+    .search{
+      flex:1;
+      min-width: 240px;
+      display:flex;
+      gap:10px;
+      align-items:center;
+      padding:12px 14px;
+      border-radius: 16px;
+      background: rgba(255,255,255,.05);
+      border: 1px solid rgba(255,255,255,.10);
+    }
+    .search input{
+      width:100%;
+      background:transparent;
+      border:none;
+      outline:none;
+      color:var(--text);
+      font-size:14px;
+    }
+
+    /* SECTIONS */
+    .section{
+      padding: 26px 0;
+    }
+    .section-head{
+      display:flex;
+      justify-content:space-between;
+      align-items:flex-end;
+      gap:16px;
+      margin-bottom:14px;
+    }
+    .section-head h2{
+      margin:0;
+      font-size:20px;
+      letter-spacing:-.3px;
+    }
+    .section-head p{
+      margin:0;
+      color:var(--muted);
+      font-size:14px;
+      line-height:1.6;
+      max-width: 75ch;
+    }
+
+    /* CATEGORY ROW */
+    .category-row{
+      display:flex;
+      gap:12px;
+      overflow:auto;
+      padding-bottom:8px;
+      scrollbar-width: thin;
+    }
+    .cat{
+      flex: 0 0 auto;
+      padding:14px 16px;
+      border-radius: 18px;
+      background: rgba(255,255,255,.04);
+      border: 1px solid rgba(255,255,255,.08);
+      cursor:pointer;
+      transition:.2s;
+      min-width: 175px;
+    }
+    .cat:hover{ transform: translateY(-2px); }
+    .cat b{ display:block; font-size:15px; }
+    .cat span{ display:block; font-size:13px; color:var(--muted); margin-top:3px; }
+
+    /* BLOCKS */
+    .placeholder{
+      border-radius: 20px;
+      border: 1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.03);
+      padding: 16px;
+    }
+    .placeholder h3{
+      margin:0 0 6px;
+      font-size:16px;
+    }
+    .placeholder p{
+      margin:0;
+      color:var(--muted);
+      line-height:1.7;
+      font-size:14px;
+    }
+
+    /* AD PLACEHOLDER */
+    .ad{
+      border-radius: 18px;
+      border: 1px dashed rgba(255,255,255,.16);
+      background: rgba(255,255,255,.02);
+      padding: 16px;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:14px;
+      margin: 14px 0;
+    }
+    .ad small{
+      color:var(--muted);
+      display:block;
+      margin-top:4px;
+    }
+    .ad .tag{
+      font-weight:900;
+      font-size:12px;
+      letter-spacing:.7px;
+      color:rgba(255,255,255,.75);
+      border:1px solid rgba(255,255,255,.14);
+      padding:7px 10px;
+      border-radius: 999px;
+    }
+
+    /* FEATURE GRID */
+    .grid3{
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap:14px;
+    }
+    .grid2{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:14px;
+    }
+
+    .feature{
+      padding:16px;
+      border-radius: 20px;
+      background: rgba(255,255,255,.04);
+      border: 1px solid rgba(255,255,255,.08);
+    }
+    .feature h4{
+      margin:0 0 6px;
+      font-size:16px;
+    }
+    .feature ul{
+      margin:0;
+      padding-left:18px;
+      color:var(--muted);
+      line-height:1.7;
+      font-size:14px;
+    }
+
+    /* TRUST STRIP */
+    .trust{
+      margin-top:14px;
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+    }
+    .pill{
+      border-radius:999px;
+      padding:9px 12px;
+      border:1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.04);
+      color:rgba(255,255,255,.85);
+      font-weight:800;
+      font-size:13px;
+    }
+
+    /* LEGAL NOTE */
+    .legal-note{
+      margin-top:14px;
+      border-radius: 18px;
+      padding: 12px 14px;
+      border: 1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.03);
+      color: var(--muted);
+      line-height: 1.6;
+      font-size: 14px;
+    }
+
+    /* FOOTER */
+    footer{
+      border-top:1px solid var(--line);
+      margin-top:20px;
+      padding: 24px 0 34px;
+      color:var(--muted);
+      font-size:14px;
+    }
+    .foot{
+      display:grid;
+      grid-template-columns: 1.3fr 1fr 1fr;
+      gap:16px;
+    }
+    .foot h5{
+      margin:0 0 10px;
+      color:var(--text);
+      font-size:15px;
+    }
+    .foot a{
+      display:block;
+      padding:7px 0;
+      color:var(--muted);
+    }
+    .foot a:hover{ color:var(--text); }
+
+    .copy{
+      margin-top:12px;
+      padding-top:12px;
+      border-top:1px solid var(--line);
+      display:flex;
+      justify-content:space-between;
+      gap:12px;
+      flex-wrap:wrap;
+    }
+
+    /* MOBILE */
+    @media (max-width: 980px){
+      .hero-grid{ grid-template-columns: 1fr; }
+      .grid3{ grid-template-columns: 1fr; }
+      .grid2{ grid-template-columns: 1fr; }
+      .nav-links{ display:none; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+  <header class="nav">
+    <div class="container nav-inner">
+
+      <a href="index.html" class="brand">
+        <div class="logo">PE</div>
+        <span>PromoElite</span>
+      </a>
+
+      <nav class="nav-links">
+        <a href="#categories">Categories</a>
+        <a href="#features">Features</a>
+        <a href="#book">Book</a>
+        <a href="#talents">For Talents</a>
+        <a href="#support">Support</a>
+      </nav>
+
+      <div class="nav-actions">
+        <!-- Wiring routes later -->
+        <a class="btn btn-ghost" href="login.html">Login</a>
+        <a class="btn btn-ghost" href="signup.html">Sign Up</a>
+        <a class="btn btn-primary" href="apply.html">Become a Talent</a>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container hero-grid">
+
+      <div>
+        <h1>Discover, Enjoy & Book Talents — All in One Place ✨</h1>
+
+        <p>
+          PromoElite is a modern talent promoter platform for <b>VJs</b>, <b>Musicians</b>, <b>DJs</b> and <b>Comedians</b>.
+          Users can explore talents and book them for events, while talents upload content and grow their fanbase legally.
+        </p>
+
+        <!-- SEARCH -->
+        <div class="search-wrap">
+          <div class="search">
+            🔎
+            <input id="searchInput" type="text" placeholder="Search by talent name, category, or location..." />
+          </div>
+
+          <button class="btn btn-primary" id="searchBtn">Search</button>
+          <button class="btn btn-ghost" id="resetBtn">Reset</button>
+        </div>
+
+        <div class="trust">
+          <div class="pill">⚡ Fast</div>
+          <div class="pill">🛡️ Legal & Clean</div>
+          <div class="pill">📩 Easy Booking</div>
+          <div class="pill">🎭 Built for Talents</div>
+        </div>
+
+        <div class="legal-note">
+          ✅ PromoElite is currently <b>free to use</b>. <br/>
+          We support only legal content, respectful promotion, and safe bookings.
+          Monetization features may be added later after growth.
+        </div>
+
+        <div style="display:flex; gap:10px; margin-top:16px; flex-wrap:wrap;">
+          <a class="btn btn-primary" href="explore.html">Explore Talents</a>
+          <a class="btn btn-ghost" href="book.html">Book a Talent</a>
+          <a class="btn btn-ghost" href="upload.html">Upload</a>
+        </div>
+      </div>
+
+      <!-- RIGHT HERO CARD -->
+      <div class="hero-card">
+        <h3 style="margin:0 0 8px; font-size:18px;">🔥 What You Can Do Here</h3>
+        <p style="margin:0; color:var(--muted); line-height:1.6;">
+          This homepage is final and ready for wiring. Backend can connect profiles, uploads, booking, and events.
+        </p>
+
+        <div style="margin-top:14px; display:grid; gap:12px;">
+          <div class="placeholder" id="featuredTalentsBlock">
+            <h3>⭐ Featured Talents</h3>
+            <p>
+              Wiring point: show featured talent cards from database (admin selection or trending).
+            </p>
+          </div>
+
+          <div class="placeholder" id="latestUploadsBlock">
+            <h3>🆕 Latest Uploads</h3>
+            <p>
+              Wiring point: show newest music, comedy clips, DJ mixes, posters, and videos.
+            </p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- CATEGORIES -->
+  <section class="section" id="categories">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h2>Browse Categories</h2>
+          <p>
+            Tap a category to open its page. Your friend will wire explore filters later.
+          </p>
+        </div>
+      </div>
+
+      <div class="category-row">
+        <div class="cat" data-route="explore.html?category=all">
+          <b>🌍 All Talents</b>
+          <span>Everything on PromoElite</span>
+        </div>
+
+        <div class="cat" data-route="explore.html?category=vj">
+          <b>🎥 VJs</b>
+          <span>Video jockeys & promoters</span>
+        </div>
+
+        <div class="cat" data-route="explore.html?category=musician">
+          <b>🎤 Musicians</b>
+          <span>Singers, bands & creators</span>
+        </div>
+
+        <div class="cat" data-route="explore.html?category=dj">
+          <b>🎧 DJs</b>
+          <span>Club, wedding & events</span>
+        </div>
+
+        <div class="cat" data-route="explore.html?category=comedian">
+          <b>😂 Comedians</b>
+          <span>Standup, skits & fun</span>
+        </div>
+      </div>
+
+      <!-- OPTIONAL AD PLACEHOLDER -->
+      <div class="ad" id="adTop">
+        <div>
+          <b>Optional Sponsor Space</b>
+          <small>Keep this empty for now. Later: sponsors, announcements, or promoted events.</small>
+        </div>
+        <span class="tag">OPTIONAL</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- PLATFORM FEATURES -->
+  <section class="section" id="features">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h2>Why PromoElite is Different</h2>
+          <p>
+            Designed for both fans and talents. Clean, fast, and professional.
+          </p>
+        </div>
+      </div>
+
+      <div class="grid3">
+        <div class="feature">
+          <h4>⚡ Fast Discovery</h4>
+          <ul>
+            <li>Search talents by name, category, or location</li>
+            <li>Follow talents you love</li>
+            <li>Explore trending uploads</li>
+          </ul>
+        </div>
+
+        <div class="feature">
+          <h4>📩 Easy Booking</h4>
+          <ul>
+            <li>Book talents for weddings, parties & shows</li>
+            <li>Simple booking request form</li>
+            <li>Talents respond directly</li>
+          </ul>
+        </div>
+
+        <div class="feature">
+          <h4>🛡️ Legal & Safe</h4>
+          <ul>
+            <li>No illegal content</li>
+            <li>Copyright respect</li>
+            <li>Community rules & reporting system</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="ad" id="adMid">
+        <div>
+          <b>Optional Ads Placeholder</b>
+          <small>Can later be used for promotions or sponsor banners.</small>
+        </div>
+        <span class="tag">OPTIONAL</span>
+      </div>
+
+      <div class="grid3">
+        <div class="feature">
+          <h4>📊 Analytics (For Talents)</h4>
+          <ul>
+            <li>Views, followers, and engagement</li>
+            <li>Track what content performs best</li>
+            <li>Know where fans come from</li>
+          </ul>
+        </div>
+
+        <div class="feature">
+          <h4>🗓️ Events & Gigs</h4>
+          <ul>
+            <li>Event owners post gig requests</li>
+            <li>Talents apply and get selected</li>
+            <li>More chances to earn from bookings</li>
+          </ul>
+        </div>
+
+        <div class="feature">
+          <h4>📥 Enjoy & Download</h4>
+          <ul>
+            <li>Listen to music and DJ mixes</li>
+            <li>Watch comedy clips</li>
+            <li>Download posters / promo content (legal)</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BOOK -->
+  <section class="section" id="book">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h2>📩 Book a Talent</h2>
+          <p>
+            Users can book talents for events. Simple, direct, and professional.
+          </p>
+        </div>
+      </div>
+
+      <div class="grid2">
+        <div class="feature">
+          <h4>For Users / Event Owners</h4>
+          <ul>
+            <li>Browse and compare talents</li>
+            <li>Check location and category</li>
+            <li>Send a booking request</li>
+            <li>Get quick response</li>
+          </ul>
+
+          <div style="display:flex; gap:10px; margin-top:14px; flex-wrap:wrap;">
+            <a class="btn btn-primary" href="book.html">Book Now</a>
+            <a class="btn btn-ghost" href="post-event.html">Post Event Request</a>
+          </div>
+        </div>
+
+        <div class="placeholder" id="eventRequestsBlock">
+          <h3>🗓️ Event Requests Feed (Wiring Area)</h3>
+          <p>
+            Wiring point: show recent event requests like:
+            "Need a DJ for wedding", "Need comedian for show", etc.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOR TALENTS -->
+  <section class="section" id="talents">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h2>🎭 For Talents</h2>
+          <p>
+            Upload, grow, and get booked. PromoElite is built to make talents visible.
+          </p>
+        </div>
+      </div>
+
+      <div class="grid2">
+        <div class="feature">
+          <h4>How Talents Earn (Now & Later)</h4>
+          <ul>
+            <li>Bookings from users and event owners</li>
+            <li>More fans and exposure</li>
+            <li>Direct promotion of content</li>
+            <li>More gigs through event requests</li>
+            <li>Brand deals after growth</li>
+          </ul>
+        </div>
+
+        <div class="feature">
+          <h4>Talent Tools (Wiring Ready)</h4>
+          <ul>
+            <li>Create a professional profile</li>
+            <li>Upload music, videos, posters, mixes</li>
+            <li>Manage booking requests</li>
+            <li>View analytics</li>
+            <li>Update prices and availability</li>
+          </ul>
+
+          <div style="display:flex; gap:10px; margin-top:14px; flex-wrap:wrap;">
+            <a class="btn btn-primary" href="apply.html">Apply as Talent</a>
+            <a class="btn btn-ghost" href="upload.html">Upload Content</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="legal-note">
+        ⚠️ Talents must upload only content they own or have rights to share.
+        PromoElite supports legal promotion, safe bookings, and respectful content.
+      </div>
+    </div>
+  </section>
+
+  <!-- SUPPORT -->
+  <section class="section" id="support">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h2>Support & Help</h2>
+          <p>
+            PromoElite is built for growth. Users and talents can reach support anytime.
+          </p>
+        </div>
+      </div>
+
+      <div class="grid2">
+        <div class="placeholder">
+          <h3>📩 Contact Support (Wiring Area)</h3>
+          <p>
+            Wiring point: connect to contact.html or support system.
+          </p>
+        </div>
+
+        <div class="placeholder">
+          <h3>📚 Help Center (Wiring Area)</h3>
+          <p>
+            Wiring point: FAQ for booking, uploads, profile verification, and safety rules.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <div class="foot">
+        <div>
+          <h5>PromoElite</h5>
+          <p style="margin:0; line-height:1.6;">
+            PromoElite is a clean talent promoter platform where users discover and book talents.
+            Talents can create profiles, upload content, and grow legally.
+          </p>
+        </div>
+
+        <div>
+          <h5>Quick Links</h5>
+          <a href="#categories">Categories</a>
+          <a href="#features">Features</a>
+          <a href="#book">Book</a>
+          <a href="#talents">For Talents</a>
+        </div>
+
+        <div>
+          <h5>Legal</h5>
+          <a href="privacy.html">Privacy Policy</a>
+          <a href="terms.html">Terms</a>
+          <a href="help.html">Help Center</a>
+          <a href="contact.html">Contact</a>
+        </div>
+      </div>
+
+      <div class="copy">
+        <span>© <span id="year"></span> PromoElite. All rights reserved.</span>
+        <span style="opacity:.8;">Built for talents • Built for growth 🚀</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // ============================
+    // PromoElite - Index Wiring JS
+    // ============================
+
+    // YEAR
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // SEARCH
+    const searchInput = document.getElementById("searchInput");
+    const searchBtn = document.getElementById("searchBtn");
+    const resetBtn = document.getElementById("resetBtn");
+
+    function runSearch(){
+      const q = searchInput.value.trim();
+      if(!q){
+        alert("Type a name, category, or location to search.");
+        return;
+      }
+      // Wiring point: explore.html will handle query and show results
+      window.location.href = "explore.html?q=" + encodeURIComponent(q);
+    }
+
+    searchBtn.addEventListener("click", runSearch);
+
+    searchInput.addEventListener("keydown", (e) => {
+      if(e.key === "Enter") runSearch();
+    });
+
+    resetBtn.addEventListener("click", () => {
+      searchInput.value = "";
+      searchInput.focus();
+    });
+
+    // CATEGORY ROUTING
+    document.querySelectorAll(".cat").forEach(cat => {
+      cat.addEventListener("click", () => {
+        const route = cat.dataset.route;
+        window.location.href = route;
+      });
+    });
+  </script>
+
+</body>
+</html>
